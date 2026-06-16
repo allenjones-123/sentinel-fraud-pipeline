@@ -1,0 +1,22 @@
+name: Sentinel Data Pipeline CI
+on: [push]
+
+jobs:
+  run-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v3
+
+      - name: Set up Python Environment
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install dbt-duckdb
+
+      - name: Execute Python Unit Tests
+        run: pytest

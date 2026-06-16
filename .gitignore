@@ -1,0 +1,14 @@
+# Local virtual environments and binary assets
+venv/
+.env
+__pycache__/
+.pytest_cache/
+
+# Local database binaries
+*.db
+*.db.wal
+
+# dbt localized run summaries and credential logs
+dbt_sentinel/logs/
+dbt_sentinel/target/
+profiles.yml

@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: bronze
+    # When running locally, it defaults to schema 'bronze'
+    # When running on the cloud, we override it to look at your Athena schema
+    schema: sentinel_analytics 
+    tables:
+      - name: raw_transactions

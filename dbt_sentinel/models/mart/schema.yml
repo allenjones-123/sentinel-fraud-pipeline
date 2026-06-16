@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: mart_fraud_analysis
+    description: "The Gold analytical engine layer isolating advanced velocity attacks and geographic impossibilities."
+    columns:
+      - name: transaction_id
+        description: "Primary key identifier of the parsed transaction."
+        tests:
+          - unique
+          - not_null
+
+      - name: is_final_fraud_suspect
+        description: "Binary analytical flag marking verified anomalies across our combined rules engine."
+        tests:
+          - not_null
+          - accepted_values:
+              values: [0, 1]
